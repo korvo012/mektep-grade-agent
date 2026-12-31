@@ -1,0 +1,42 @@
+{
+  "_comment": "mektep.edu.kz ішкі HTML құрылымы авторизациядан кейін ашылады. Алғаш іске қосқанда 'python3 main.py calibrate' командасымен нақты селекторларды тексеріп, қажет болса осы файлды жаңартыңыз.",
+  "profiles": {
+    "mektep": {
+      "description": "EDUS Mektep (mektep.edu.kz) әдепкі конфигурациясы",
+      "login_url": "https://mektep.edu.kz/",
+      "logged_in_indicators": [
+        "a[href*='logout']",
+        "a[href*='exit']",
+        "button:has-text('Шығу')",
+        "button:has-text('Выход')",
+        "a:has-text('Шығу')",
+        "a:has-text('Выход')",
+        ".user-profile",
+        ".teacher-menu"
+      ],
+      "journal_table": "table.journal-table, table[id*='journal'], table[class*='journal'], table[class*='grade'], table",
+      "header_row": "thead tr:last-child th, thead tr:last-child td, tr:first-child th",
+      "student_rows": "tbody tr",
+      "student_name_cell": "td.student-name, td[data-student], td:nth-child(2), td:nth-child(1)",
+      "grade_cell_offset": 0,
+      "cell_input": "input[type='text'], input[type='number'], input:not([type='hidden']), textarea, select, [contenteditable='true']",
+      "save_button": "button:has-text('Сақтау'), button:has-text('Сохранить'), input[type='submit'][value*='Сақтау'], input[type='submit'][value*='Сохранить']",
+      "cell_commit_mode": "input_or_click_prompt"
+    },
+    "mock": {
+      "description": "Жергілікті тесттік демо-журнал (mock_journal/index.html)",
+      "login_url": "",
+      "logged_in_indicators": [
+        "#journalTable"
+      ],
+      "journal_table": "#journalTable",
+      "header_row": "#journalTable thead tr th",
+      "student_rows": "#journalTable tbody tr",
+      "student_name_cell": "td.student-name",
+      "grade_cell_offset": 0,
+      "cell_input": "input.grade-input",
+      "save_button": "#saveBtn",
+      "cell_commit_mode": "direct_input"
+    }
+  }
+}

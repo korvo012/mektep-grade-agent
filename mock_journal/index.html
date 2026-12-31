@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDUS.Mektep — Демо электронды журнал</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: white;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header span { font-size: 13px; opacity: 0.85; }
+    .badge {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .meta span {
+      background: #eff6ff;
+      color: #1e3a8a;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #334155;
+    }
+    td.student-name {
+      text-align: left;
+      font-weight: 500;
+      min-width: 240px;
+      white-space: nowrap;
+    }
+    input.grade-input {
+      width: 54px;
+      padding: 6px 4px;
+      text-align: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    input.grade-input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      gap: 12px;
+    }
+    button#saveBtn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button#saveBtn:hover { background: var(--primary-dark); }
+    #saveStatus {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--success);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>EDUS.Mektep — Электронды журнал (ТЕСТ / ДЕМО)</h1>
+      <span>Агентті қауіпсіз тексеруге арналған жергілікті mock-журнал</span>
+    </div>
+    <div class="badge">Сынып: 7 «А» • Математика</div>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="toolbar">
+        <div class="meta">
+          <span>Сынып: 7А</span>
+          <span>Пән: Математика</span>
+          <span>Тоқсан: II</span>
+          <span>Түрі: ФО (1–10) / ж</span>
+        </div>
+        <div class="hint">Агент осы кестедегі күн бағанын тауып, бағаларды толтырады.</div>
+      </div>
+
+      <table id="journalTable">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Оқушының аты-жөні</th>
+            <th>10.12</th>
+            <th>12.12</th>
+            <th>15.12</th>
+            <th>17.12</th>
+            <th>19.12</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="actions">
+        <div id="saveStatus"></div>
+        <button id="saveBtn" type="button">Сақтау</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const students = [
+      "Айтқалиев Нұрлан Серікұлы",
+      "Әлібеков Айдос Маратұлы",
+      "Болатқызы Айгерім",
+      "Ержанов Диас Қайратұлы",
+      "Қасымова Мәдина Бауыржанқызы",
+      "Мұратова Әсем",
+      "Серікова Жанна Асылханқызы",
+      "Төлегенов Арман Дәуренұлы"
+    ];
+    const dates = ["10.12", "12.12", "15.12", "17.12", "19.12"];
+    const tbody = document.querySelector("#journalTable tbody");
+
+    students.forEach((name, i) => {
+      const tr = document.createElement("tr");
+      let html = `<td>${i + 1}</td><td class="student-name">${name}</td>`;
+      dates.forEach((d) => {
+        const prefill = d === "10.12" ? String(7 + (i % 4)) : "";
+        html += `<td><input class="grade-input" type="text" data-date="${d}" value="${prefill}" aria-label="${name} ${d}" /></td>`;
+      });
+      tr.innerHTML = html;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      let count = 0;
+      document.querySelectorAll('input.grade-input[data-date="15.12"]').forEach((inp) => {
+        if (inp.value.trim() !== "") count++;
+      });
+      document.getElementById("saveStatus").textContent =
+        `✅ Сақталды! 15.12 бағанында ${count} жазба тіркелді.`;
+    });
+  </script>
+</body>
+</html>
