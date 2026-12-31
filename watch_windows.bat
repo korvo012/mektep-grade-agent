@@ -1,16 +1,26 @@
 @echo off
-chcp 65001 >nul
-echo === Mektep.edu.kz Баға Агенті — WATCH режимі ===
-echo Telegram-да "Кезекке қосу" басқан сәтте агент өзі браузерде толтыруды бастайды.
+title Mektep.edu.kz Grade Agent - Watch Mode
 cd /d "%~dp0"
 
-if not exist ".venv\Scripts\activate.bat" (
-    echo Алдымен setup_windows.bat файлын іске қосыңыз!
-    pause
-    exit /b 1
-)
+echo ========================================================
+echo   Mektep.edu.kz Grade Agent - WATCH Mode
+echo   Bot + Web Panel (http://127.0.0.1:8765) + Auto-Watcher
+echo ========================================================
+echo.
 
-call .venv\Scripts\activate.bat
+if not exist ".venv\Scripts\python.exe" goto NO_VENV
+
+if not exist ".env" echo [WARNING] .env file not found! Copy .env.example to .env and fill keys.
+echo.
+
 start "" http://127.0.0.1:8765
-python main.py watch
+".venv\Scripts\python.exe" main.py watch
+echo.
 pause
+exit /b 0
+
+:NO_VENV
+echo [ERROR] Please run setup_windows.bat first!
+echo.
+pause
+exit /b 1
